@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asme — Know it then all.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --font-heading: 'Instrument Serif', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            background: #000;
+            color: #fff;
+            font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            border: none;
+            cursor: pointer;
+            background: none;
+            color: inherit;
+        }
+
+        img,
+        video {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* ---------- liquid glass ---------- */
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.01);
+            background-blend-mode: luminosity;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: none;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .liquid-glass::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.4px;
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.45) 0%,
+                    rgba(255, 255, 255, 0.15) 20%,
+                    rgba(255, 255, 255, 0) 40%,
+                    rgba(255, 255, 255, 0) 60%,
+                    rgba(255, 255, 255, 0.15) 80%,
+                    rgba(255, 255, 255, 0.45) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 9999px;
+        }
+
+        .italic-serif {
+            font-family: var(--font-heading);
+            font-style: italic;
+        }
+
+        .reveal {
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateY(30px);
+            transition: opacity .8s ease, filter .8s ease, transform .8s ease;
+        }
+
+        .reveal.revealed {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateX(-40px);
+            transition: opacity .8s ease, filter .8s ease, transform .8s ease;
+        }
+
+        .reveal-left.revealed {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateX(40px);
+            transition: opacity .8s ease, filter .8s ease, transform .8s ease;
+        }
+
+        .reveal-right.revealed {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateX(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal, .reveal-left, .reveal-right {
+                transition: none;
+            }
+        }
+
+        /* ---------- navbar ---------- */
+        .navbar {
+            position: sticky;
+            top: 16px;
+            z-index: 30;
+            padding: 24px;
+        }
+
+        .nav-pill {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-left .brand {
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            margin-left: 32px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            transition: color .2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 760px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-signup {
+            font-size: 14px;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .nav-login {
+            border-radius: 9999px;
+            padding: 8px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        /* ---------- hero ---------- */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section {
+            scroll-margin-top: 100px;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: bottom;
+            opacity: 0;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 24px;
+            text-align: center;
+            transform: translateY(-20%);
+        }
+
+        .hero-heading {
+            font-family: var(--font-heading);
+            color: #fff;
+            font-size: clamp(48px, 10vw, 128px);
+            letter-spacing: -2px;
+            white-space: nowrap;
+        }
+
+        .email-form {
+            max-width: 576px;
+            width: 100%;
+            margin-top: 28px;
+            border-radius: 9999px;
+            padding: 8px 8px 8px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .email-form input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        .email-form input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .email-submit {
+            background: #fff;
+            color: #000;
+            border-radius: 9999px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .hero-subtitle {
+            margin-top: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #fff;
+            padding: 0 16px;
+            max-width: 560px;
+        }
+
+        .manifesto-btn {
+            margin-top: 28px;
+            border-radius: 9999px;
+            padding: 12px 32px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #fff;
+            transition: background-color .2s ease;
+        }
+
+        .manifesto-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-socials {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            padding-bottom: 48px;
+        }
+
+        .social-btn {
+            border-radius: 9999px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.8);
+            transition: color .2s ease, background-color .2s ease;
+        }
+
+        .social-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* ---------- shared section spacing ---------- */
+        section.plain {
+            background: #000;
+            padding-left: 24px;
+            padding-right: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .max-w-6xl {
+            max-width: 1152px;
+            margin: 0 auto;
+        }
+
+        /* ---------- about ---------- */
+        .about {
+            padding-top: 128px;
+            padding-bottom: 40px;
+        }
+
+        .about::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at top, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .about-label {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 14px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            max-width: 1152px;
+            margin: 0 auto;
+        }
+
+        .about-heading {
+            max-width: 1152px;
+            margin: 16px auto 0;
+            font-size: clamp(36px, 7vw, 76px);
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .about-heading .plain-word {
+            color: #fff;
+        }
+
+        .about-heading .soft-italic {
+            font-family: var(--font-heading);
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ---------- featured video ---------- */
+        .featured {
+            padding-top: 24px;
+            padding-bottom: 128px;
+        }
+
+        .featured-frame {
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 16 / 9;
+        }
+
+        .featured-frame video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .featured-overlay-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent 60%);
+            pointer-events: none;
+        }
+
+        .featured-bottom {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .featured-bottom {
+                flex-direction: row;
+                align-items: flex-end;
+                justify-content: space-between;
+                padding: 40px;
+            }
+        }
+
+        .approach-card {
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 420px;
+        }
+
+        .approach-label {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 12px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .approach-body {
+            color: #fff;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .explore-btn {
+            border-radius: 9999px;
+            padding: 12px 32px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            transition: transform .2s ease;
+            align-self: flex-start;
+        }
+
+        /* ---------- philosophy ---------- */
+        .philosophy {
+            padding-top: 112px;
+            padding-bottom: 160px;
+        }
+
+        .philosophy-heading {
+            font-size: clamp(40px, 8vw, 96px);
+            letter-spacing: -1px;
+            margin-bottom: 80px;
+        }
+
+        .phil-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        @media (min-width: 768px) {
+            .phil-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 48px;
+            }
+        }
+
+        .phil-video {
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+        }
+
+        .phil-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .phil-text-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 32px;
+        }
+
+        .phil-divider {
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .phil-label {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 12px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .phil-body {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* ---------- services ---------- */
+        .services {
+            padding-top: 112px;
+            padding-bottom: 160px;
+        }
+
+        .services::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.02) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .services-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .services-title {
+            font-size: clamp(28px, 6vw, 48px);
+            letter-spacing: -1px;
+        }
+
+        .services-label {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .services-label {
+                display: none;
+            }
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+        }
+
+        .service-card {
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .service-video-wrap {
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+        }
+
+        .service-video-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .7s ease;
+        }
+
+        .service-card:hover .service-video-wrap video {
+            transform: scale(1.05);
+        }
+
+        .service-body {
+            padding: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .service-body {
+                padding: 32px;
+            }
+        }
+
+        .service-tag {
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 12px;
+        }
+
+        .service-top-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        .service-arrow {
+            border-radius: 9999px;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-title {
+            color: #fff;
+            font-size: clamp(20px, 3vw, 26px);
+            letter-spacing: -0.5px;
+            margin: 12px 0;
+        }
+
+        .service-desc {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ---------- practice (breathing / timer / sounds / progress) ---------- */
+        .practice {
+            padding-top: 112px;
+            padding-bottom: 160px;
+        }
+
+        .practice::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(50% 40% at 15% 10%, rgba(255, 255, 255, 0.05), transparent 70%),
+                radial-gradient(40% 30% at 90% 90%, rgba(255, 255, 255, 0.04), transparent 70%);
+            pointer-events: none;
+        }
+
+        .practice-label {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 14px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            max-width: 1152px;
+            margin: 0 auto;
+        }
+
+        .practice-heading {
+            max-width: 1152px;
+            margin: 16px auto 48px;
+            font-size: clamp(36px, 7vw, 76px);
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .practice-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            max-width: 1152px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .practice-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+        }
+
+        .practice-card {
+            border-radius: 24px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .practice-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .practice-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #fff;
+        }
+
+        .practice-card h3 {
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 26px;
+            letter-spacing: -0.5px;
+            color: #fff;
+        }
+
+        .practice-desc {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* breathing */
+        .pattern-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .pattern-btn {
+            border-radius: 9999px;
+            padding: 6px 14px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.55);
+            transition: color .2s ease, background-color .2s ease;
+        }
+
+        .pattern-btn:hover {
+            color: #fff;
+        }
+
+        .pattern-btn.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .breath-stage {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 0;
+        }
+
+        .breath-rings {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ring-outer {
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+        }
+
+        .ring-inner {
+            position: absolute;
+            width: 76%;
+            height: 76%;
+            border-radius: 9999px;
+        }
+
+        .breath-orb {
+            width: 96px;
+            height: 96px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+            transform: scale(0.9);
+            transition: transform 1s cubic-bezier(.45, 0, .55, 1), box-shadow 1s ease;
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .breath-orb .phase-word {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .breath-orb .phase-timer {
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 24px;
+            color: #fff;
+            margin-top: 2px;
+        }
+
+        .breath-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .cycle-note {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .cycle-note b {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .breath-toggle {
+            border-radius: 9999px;
+            padding: 10px 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        /* timer */
+        .preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .tag-pill {
+            border-radius: 9999px;
+            padding: 6px 14px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.55);
+            transition: color .2s ease, background-color .2s ease;
+        }
+
+        .tag-pill.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .timer-ring-wrap {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+        }
+
+        .timer-ring-wrap svg {
+            transform: rotate(-90deg);
+        }
+
+        .ring-track {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 4;
+        }
+
+        .ring-progress {
+            fill: none;
+            stroke: #fff;
+            stroke-width: 4;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1s linear;
+        }
+
+        .timer-display {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timer-display .time {
+            font-size: 22px;
+        }
+
+        .timer-display .state {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 4px;
+        }
+
+        .timer-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .timer-btn {
+            border-radius: 9999px;
+            padding: 8px 18px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .timer-btn.ghost {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* sounds */
+        .sound-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .sound-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sound-toggle {
+            width: 32px;
+            height: 32px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .sound-toggle.playing {
+            background: #fff;
+        }
+
+        .sound-toggle .play-icon {
+            width: 12px;
+            height: 12px;
+        }
+
+        .sound-toggle.playing .play-icon polygon {
+            fill: #000;
+        }
+
+        .sound-toggle .play-icon polygon {
+            fill: rgba(255, 255, 255, 0.7);
+        }
+
+        .sound-name {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            flex: 1;
+        }
+
+        .vol-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 64px;
+            height: 3px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.15);
+            outline: none;
+        }
+
+        .vol-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 9999px;
+            background: #fff;
+            cursor: pointer;
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+        }
+
+        .vol-slider::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            border-radius: 9999px;
+            background: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* progress */
+        .stat-mini-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .stat-mini {
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+
+        .stat-mini .num {
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 22px;
+            color: #fff;
+        }
+
+        .stat-mini .lbl {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 4px;
+        }
+
+        .heatmap {
+            display: grid;
+            grid-template-columns: repeat(15, 1fr);
+            gap: 4px;
+        }
+
+        .heat-cell {
+            aspect-ratio: 1;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .heat-cell.today {
+            outline: 1px solid rgba(255, 255, 255, 0.8);
+            outline-offset: 1px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-pill liquid-glass">
+            <div class="nav-left">
+                <span class="brand">ZenFlow</span>
+            </div>
+            <div class="nav-links">
+                <a href="#hero">Hero</a>
+                <a href="#about">About</a>
+                <a href="#practice">Practice</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <video class="hero-video" id="heroVideo" muted autoplay playsinline preload="auto"
+            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_074625_a81f018a-956b-43fb-9aee-4d1508e30e6a.mp4"></video>
+
+        <div class="hero-content">
+            <h3 class="hero-heading">ZenFlow</h3>
+
+            <!-- <form class="email-form liquid-glass" id="emailForm">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit" class="email-submit" aria-label="Submit">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="M12 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </form>
+
+            <p class="hero-subtitle">Stay updated with the latest news and insights. Subscribe to our newsletter
+                today and never miss out on exciting updates.</p>
+
+            <button class="manifesto-btn liquid-glass">Read our manifesto</button> -->
+        </div>
+
+        <div class="hero-socials">
+            <button class="social-btn liquid-glass" aria-label="Instagram">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+            </button>
+            <button class="social-btn liquid-glass" aria-label="Twitter">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3Z" />
+                </svg>
+            </button>
+            <button class="social-btn liquid-glass" aria-label="Website">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="plain about" id="about">
+        <p class="about-label reveal">About Us</p>
+        <h2 class="about-heading reveal">
+            <span class="plain-word">Pioneering</span> <span class="soft-italic">ideas</span>
+            <span class="plain-word">for</span><br class="lb-desktop">
+            <span class="plain-word">minds that</span> <span class="soft-italic">create, build, and inspire.</span>
+        </h2>
+    </section>
+
+    <!-- FEATURED VIDEO -->
+    <section class="plain featured" id="featured">
+        <div class="max-w-6xl">
+            <div class="featured-frame reveal">
+                <video autoplay muted loop playsinline preload="auto"
+                    src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260402_054547_9875cfc5-155a-4229-8ec8-b7ba7125cbf8.mp4"></video>
+                <div class="featured-overlay-gradient"></div>
+                <div class="featured-bottom">
+                    <div class="approach-card liquid-glass">
+                        <div class="approach-label">Our Approach</div>
+                        <p class="approach-body">We believe in the power of curiosity-driven exploration. Every
+                            project starts with a question, and every answer opens a new door to innovation.</p>
+                    </div>
+                    <button class="explore-btn liquid-glass" id="exploreBtn">Explore more</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+    
+
+    <!-- SERVICES -->
+    
+
+    <!-- PRACTICE -->
+    <section class="plain practice" id="practice">
+        <p class="practice-label reveal">Practice</p>
+        <h2 class="practice-heading reveal">A quiet toolkit for breath, <em class="italic-serif" style="color:rgba(255,255,255,.6)">time, and stillness.</em></h2>
+
+        <div class="practice-grid">
+
+            <!-- BREATHING -->
+            <div class="practice-card liquid-glass reveal">
+                <div class="practice-card-top">
+                    <div class="practice-icon liquid-glass">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <circle cx="12" cy="12" r="4" />
+                        </svg>
+                    </div>
+                    <div class="pattern-row" id="patternRow">
+                        <button class="pattern-btn liquid-glass active" data-pattern="box">Box 4-4-4-4</button>
+                        <button class="pattern-btn liquid-glass" data-pattern="478">4-7-8 Relax</button>
+                        <button class="pattern-btn liquid-glass" data-pattern="coherent">Coherent 5-5</button>
+                        <button class="pattern-btn liquid-glass" data-pattern="calm">Calm 4-6</button>
+                    </div>
+                </div>
+
+                <div class="breath-stage">
+                    <div class="breath-rings">
+                        <div class="ring-outer liquid-glass"></div>
+                        <div class="ring-inner liquid-glass"></div>
+                        <div class="breath-orb liquid-glass" id="breathOrb">
+                            <div style="text-align:center;">
+                                <div class="phase-word" id="phaseWord">Ready</div>
+                                <div class="phase-timer" id="phaseTimer">—</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="breath-actions">
+                    <div class="cycle-note">Cycles this session — <b id="cycleCount">0</b></div>
+                    <button class="breath-toggle liquid-glass" id="breathToggle">Start</button>
+                </div>
+
+                <div>
+                    <h3>Breathing Exercise</h3>
+                    <p class="practice-desc">Follow the expanding and contracting circle through a guided pattern —
+                        box breathing, 4-7-8, coherent, or calm.</p>
+                </div>
+            </div>
+
+            <!-- TIMER -->
+            <div class="practice-card liquid-glass reveal" style="transition-delay:.1s">
+                <div class="practice-card-top">
+                    <div class="practice-icon liquid-glass">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 7v5l3 2" />
+                        </svg>
+                    </div>
+                    <div class="preset-row" id="presetRow">
+                        <button class="tag-pill liquid-glass" data-min="5">5 Min</button>
+                        <button class="tag-pill liquid-glass active" data-min="10">10 Min</button>
+                        <button class="tag-pill liquid-glass" data-min="15">15 Min</button>
+                        <button class="tag-pill liquid-glass" data-min="20">20 Min</button>
+                    </div>
+                </div>
+
+                <div class="timer-ring-wrap">
+                    <svg width="150" height="150" viewBox="0 0 150 150">
+                        <circle class="ring-track" cx="75" cy="75" r="66" />
+                        <circle class="ring-progress" id="ringProgress" cx="75" cy="75" r="66" />
+                    </svg>
+                    <div class="timer-display">
+                        <div class="time" id="timeLeft">10:00</div>
+                        <div class="state" id="timerStateLbl">Paused</div>
+                    </div>
+                </div>
+
+                <div class="timer-actions">
+                    <button class="timer-btn liquid-glass" id="timerStartBtn">Start</button>
+                    <button class="timer-btn ghost liquid-glass" id="timerResetBtn">Reset</button>
+                </div>
+
+                <div>
+                    <h3>Meditation Timer</h3>
+                    <p class="practice-desc">Pick a duration and settle in. The ring closes as your session runs,
+                        and completed sessions log automatically.</p>
+                </div>
+            </div>
+
+            <!-- SOUNDS -->
+            <div class="practice-card liquid-glass reveal" style="transition-delay:.15s">
+                <div class="practice-card-top">
+                    <div class="practice-icon liquid-glass">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 10v4h4l5 5V5L7 10H3Z" />
+                            <path d="M16.5 8.5a5 5 0 0 1 0 7" />
+                            <path d="M19.5 5.5a9 9 0 0 1 0 13" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="sound-list" id="soundList">
+                    <div class="sound-row" data-sound="rain">
+                        <button class="sound-toggle liquid-glass"><svg class="play-icon" viewBox="0 0 24 24">
+                                <polygon points="6,4 20,12 6,20" />
+                            </svg></button>
+                        <span class="sound-name">Rainfall</span>
+                        <input type="range" class="vol-slider" min="0" max="100" value="60">
+                    </div>
+                    <div class="sound-row" data-sound="ocean">
+                        <button class="sound-toggle liquid-glass"><svg class="play-icon" viewBox="0 0 24 24">
+                                <polygon points="6,4 20,12 6,20" />
+                            </svg></button>
+                        <span class="sound-name">Ocean Waves</span>
+                        <input type="range" class="vol-slider" min="0" max="100" value="55">
+                    </div>
+                    <div class="sound-row" data-sound="forest">
+                        <button class="sound-toggle liquid-glass"><svg class="play-icon" viewBox="0 0 24 24">
+                                <polygon points="6,4 20,12 6,20" />
+                            </svg></button>
+                        <span class="sound-name">Forest Wind</span>
+                        <input type="range" class="vol-slider" min="0" max="100" value="50">
+                    </div>
+                    <div class="sound-row" data-sound="noise">
+                        <button class="sound-toggle liquid-glass"><svg class="play-icon" viewBox="0 0 24 24">
+                                <polygon points="6,4 20,12 6,20" />
+                            </svg></button>
+                        <span class="sound-name">White Noise</span>
+                        <input type="range" class="vol-slider" min="0" max="100" value="40">
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Ambient Sounds</h3>
+                    <p class="practice-desc">Layer rain, ocean, forest wind, or white noise — synthesized live in
+                        the browser, mixable to your own balance.</p>
+                </div>
+            </div>
+
+            <!-- PROGRESS -->
+            <div class="practice-card liquid-glass reveal" style="transition-delay:.2s">
+                <div class="practice-card-top">
+                    <div class="practice-icon liquid-glass">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 9v11" />
+                            <path d="M12 3v17" />
+                            <path d="M19 13v7" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="stat-mini-grid">
+                    <div class="stat-mini liquid-glass">
+                        <div class="num" id="miniStreak">0</div>
+                        <div class="lbl">Current Streak</div>
+                    </div>
+                    <div class="stat-mini liquid-glass">
+                        <div class="num" id="miniBest">0</div>
+                        <div class="lbl">Best Streak</div>
+                    </div>
+                </div>
+
+                <div class="heatmap" id="heatmap"></div>
+
+                <div>
+                    <h3>Progress</h3>
+                    <p class="practice-desc" id="progressDesc">0 sessions, 0 minutes total — every completed timer
+                        adds a tile to the grid.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        (function () {
+
+            /* ---------- scroll reveal (mirrors ZenFlow's IntersectionObserver pattern) ---------- */
+            var revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+            var obs = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '-100px' });
+            revealEls.forEach(function (el) { obs.observe(el); });
+
+            /* ---------- hero video seamless crossfade loop ---------- */
+            var video = document.getElementById('heroVideo');
+
+            function fadeTo(target, duration) {
+                var start = parseFloat(video.style.opacity || (video.dataset.op || 0));
+                var startTime = null;
+                function step(ts) {
+                    if (!startTime) startTime = ts;
+                    var progress = Math.min((ts - startTime) / duration, 1);
+                    var val = start + (target - start) * progress;
+                    video.style.opacity = val;
+                    video.dataset.op = val;
+                    if (progress < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+            }
+
+            video.addEventListener('canplay', function () {
+                video.play().catch(function () { });
+                fadeTo(1, 500);
+            });
+
+            video.addEventListener('timeupdate', function () {
+                if (video.duration && (video.duration - video.currentTime) <= 0.55) {
+                    fadeTo(0, 500);
+                }
+            });
+
+            video.addEventListener('ended', function () {
+                video.style.opacity = 0;
+                video.dataset.op = 0;
+                setTimeout(function () {
+                    video.currentTime = 0;
+                    video.play().catch(function () { });
+                    fadeTo(1, 500);
+                }, 100);
+            });
+
+            /* ---------- email form ---------- */
+            document.getElementById('emailForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                var input = this.querySelector('input');
+                if (input.value) {
+                    input.value = '';
+                    input.placeholder = 'Thanks — you\'re on the list!';
+                    setTimeout(function () { input.placeholder = 'Enter your email'; }, 3000);
+                }
+            });
+
+            /* ---------- explore button micro-interaction (mirrors whileHover/whileTap) ---------- */
+            var exploreBtn = document.getElementById('exploreBtn');
+            exploreBtn.style.transition = 'transform .15s ease';
+            exploreBtn.addEventListener('mouseenter', function () { this.style.transform = 'scale(1.05)'; });
+            exploreBtn.addEventListener('mouseleave', function () { this.style.transform = 'scale(1)'; });
+            exploreBtn.addEventListener('mousedown', function () { this.style.transform = 'scale(0.95)'; });
+            exploreBtn.addEventListener('mouseup', function () { this.style.transform = 'scale(1.05)'; });
+
+        })();
+    </script>
+
+    <script>
+        (function () {
+
+            /* ================= progress store ================= */
+            var STORE_KEY = 'asme_practice_progress_v1';
+            function loadStore() {
+                try {
+                    var raw = localStorage.getItem(STORE_KEY);
+                    if (raw) return JSON.parse(raw);
+                } catch (e) { }
+                return { sessions: [] };
+            }
+            function saveStore(d) {
+                try { localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch (e) { }
+            }
+            var store = loadStore();
+
+            function dayStr(offset) {
+                var d = new Date();
+                d.setDate(d.getDate() - (offset || 0));
+                return d.toISOString().slice(0, 10);
+            }
+
+            function computeStats() {
+                var totalSessions = store.sessions.length;
+                var totalMinutes = Math.round(store.sessions.reduce(function (a, s) { return a + s.minutes; }, 0));
+                var dateSet = {};
+                store.sessions.forEach(function (s) { dateSet[s.date] = true; });
+
+                var streak = 0, cursor = 0;
+                if (dateSet[dayStr(0)]) {
+                    while (dateSet[dayStr(cursor)]) { streak++; cursor++; }
+                } else if (dateSet[dayStr(1)]) {
+                    cursor = 1;
+                    while (dateSet[dayStr(cursor)]) { streak++; cursor++; }
+                }
+                var best = 0, run = 0;
+                for (var i = 60; i >= 0; i--) {
+                    if (dateSet[dayStr(i)]) { run++; if (run > best) best = run; } else { run = 0; }
+                }
+                if (streak > best) best = streak;
+
+                var heat = [];
+                for (var i = 29; i >= 0; i--) {
+                    var d = dayStr(i);
+                    var mins = store.sessions.filter(function (s) { return s.date === d; }).reduce(function (a, s) { return a + s.minutes; }, 0);
+                    var level = 0;
+                    if (mins > 0) level = 1;
+                    if (mins >= 10) level = 2;
+                    if (mins >= 20) level = 3;
+                    if (mins >= 35) level = 4;
+                    heat.push({ date: d, mins: mins, level: level, isToday: i === 0 });
+                }
+                return { totalSessions: totalSessions, totalMinutes: totalMinutes, streak: streak, best: best, heat: heat };
+            }
+
+            function logSession(minutes) {
+                store.sessions.push({ date: dayStr(0), minutes: minutes, ts: Date.now() });
+                saveStore(store);
+                renderProgress();
+            }
+
+            var heatLevelBg = ['rgba(255,255,255,0.06)', 'rgba(255,255,255,0.25)', 'rgba(255,255,255,0.45)', 'rgba(255,255,255,0.7)', '#ffffff'];
+
+            function renderProgress() {
+                var stats = computeStats();
+                document.getElementById('miniStreak').textContent = stats.streak;
+                document.getElementById('miniBest').textContent = stats.best;
+                document.getElementById('progressDesc').textContent = stats.totalSessions + ' sessions, ' + stats.totalMinutes + ' minutes total — every completed timer adds a tile to the grid.';
+
+                var heatmap = document.getElementById('heatmap');
+                heatmap.innerHTML = '';
+                stats.heat.forEach(function (c) {
+                    var cell = document.createElement('div');
+                    cell.className = 'heat-cell' + (c.isToday ? ' today' : '');
+                    cell.style.background = heatLevelBg[c.level];
+                    cell.title = c.date + (c.mins ? (' — ' + c.mins + ' min') : '');
+                    heatmap.appendChild(cell);
+                });
+            }
+            renderProgress();
+
+            /* ================= breathing exercise ================= */
+            var PATTERNS = {
+                box: { phases: [['Inhale', 4], ['Hold', 4], ['Exhale', 4], ['Hold', 4]] },
+                '478': { phases: [['Inhale', 4], ['Hold', 7], ['Exhale', 8]] },
+                coherent: { phases: [['Inhale', 5], ['Exhale', 5]] },
+                calm: { phases: [['Inhale', 4], ['Exhale', 6]] }
+            };
+            var currentPattern = 'box';
+            var breathing = false;
+            var breathInterval = null;
+            var phaseIndex = 0;
+            var phaseRemaining = 0;
+            var cycles = 0;
+
+            var orb = document.getElementById('breathOrb');
+            var phaseWordEl = document.getElementById('phaseWord');
+            var phaseTimerEl = document.getElementById('phaseTimer');
+            var breathToggleBtn = document.getElementById('breathToggle');
+            var cycleCountEl = document.getElementById('cycleCount');
+
+            document.getElementById('patternRow').addEventListener('click', function (e) {
+                var btn = e.target.closest('.pattern-btn');
+                if (!btn) return;
+                document.querySelectorAll('.pattern-btn').forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                currentPattern = btn.dataset.pattern;
+                if (breathing) { stopBreathing(); startBreathing(); }
+            });
+
+            function setOrbScale(phaseName, duration) {
+                orb.style.transitionDuration = duration + 's';
+                if (phaseName === 'Inhale') {
+                    orb.style.transform = 'scale(1.5)';
+                    orb.style.boxShadow = '0 0 60px 14px rgba(255,255,255,0.2), inset 0 1px 1px rgba(255,255,255,0.3)';
+                } else if (phaseName === 'Exhale') {
+                    orb.style.transform = 'scale(0.75)';
+                    orb.style.boxShadow = '0 0 24px 4px rgba(255,255,255,0.08), inset 0 1px 1px rgba(255,255,255,0.15)';
+                }
+            }
+
+            function runPhase() {
+                var phases = PATTERNS[currentPattern].phases;
+                var pair = phases[phaseIndex];
+                var name = pair[0], duration = pair[1];
+                phaseWordEl.textContent = name;
+                phaseRemaining = duration;
+                phaseTimerEl.textContent = phaseRemaining;
+
+                if (name === 'Inhale' || name === 'Exhale') {
+                    setOrbScale(name, duration);
+                }
+
+                clearInterval(breathInterval);
+                breathInterval = setInterval(function () {
+                    phaseRemaining--;
+                    if (phaseRemaining <= 0) {
+                        phaseIndex = (phaseIndex + 1) % phases.length;
+                        if (phaseIndex === 0) {
+                            cycles++;
+                            cycleCountEl.textContent = cycles;
+                        }
+                        runPhase();
+                    } else {
+                        phaseTimerEl.textContent = phaseRemaining;
+                    }
+                }, 1000);
+            }
+
+            function startBreathing() {
+                breathing = true;
+                phaseIndex = 0;
+                breathToggleBtn.textContent = 'Stop';
+                runPhase();
+            }
+            function stopBreathing() {
+                breathing = false;
+                clearInterval(breathInterval);
+                breathToggleBtn.textContent = 'Start';
+                phaseWordEl.textContent = 'Ready';
+                phaseTimerEl.textContent = '—';
+                orb.style.transitionDuration = '1s';
+                orb.style.transform = 'scale(0.9)';
+                orb.style.boxShadow = '';
+            }
+            breathToggleBtn.addEventListener('click', function () {
+                if (breathing) stopBreathing(); else startBreathing();
+            });
+
+            /* ================= meditation timer ================= */
+            var totalSeconds = 10 * 60;
+            var secondsLeft = totalSeconds;
+            var timerRunning = false;
+            var timerInterval = null;
+            var RADIUS = 66;
+            var CIRC = 2 * Math.PI * RADIUS;
+
+            var ringProgress = document.getElementById('ringProgress');
+            var timeLeftEl = document.getElementById('timeLeft');
+            var timerStateLbl = document.getElementById('timerStateLbl');
+            var timerStartBtn = document.getElementById('timerStartBtn');
+            var timerResetBtn = document.getElementById('timerResetBtn');
+
+            ringProgress.style.strokeDasharray = CIRC;
+            ringProgress.style.strokeDashoffset = CIRC;
+
+            function formatTime(s) {
+                var m = Math.floor(s / 60);
+                var sec = s % 60;
+                return (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
+            }
+            function updateRing() {
+                var frac = 1 - (secondsLeft / totalSeconds);
+                ringProgress.style.strokeDashoffset = CIRC * (1 - frac);
+                timeLeftEl.textContent = formatTime(secondsLeft);
+            }
+
+            document.getElementById('presetRow').addEventListener('click', function (e) {
+                var btn = e.target.closest('.tag-pill');
+                if (!btn) return;
+                document.querySelectorAll('#presetRow .tag-pill').forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                totalSeconds = parseInt(btn.dataset.min, 10) * 60;
+                secondsLeft = totalSeconds;
+                pauseTimer();
+                updateRing();
+                timerStateLbl.textContent = 'Paused';
+            });
+
+            function pauseTimer() {
+                timerRunning = false;
+                clearInterval(timerInterval);
+                timerStartBtn.textContent = 'Start';
+                timerStateLbl.textContent = 'Paused';
+            }
+            function startTimer() {
+                timerRunning = true;
+                timerStartBtn.textContent = 'Pause';
+                timerStateLbl.textContent = 'Running';
+                timerInterval = setInterval(function () {
+                    secondsLeft--;
+                    updateRing();
+                    if (secondsLeft <= 0) {
+                        clearInterval(timerInterval);
+                        timerRunning = false;
+                        timerStateLbl.textContent = 'Complete';
+                        timerStartBtn.textContent = 'Start';
+                        logSession(totalSeconds / 60);
+                        secondsLeft = totalSeconds;
+                        setTimeout(updateRing, 400);
+                    }
+                }, 1000);
+            }
+            timerStartBtn.addEventListener('click', function () {
+                if (timerRunning) { pauseTimer(); }
+                else {
+                    if (secondsLeft <= 0) secondsLeft = totalSeconds;
+                    startTimer();
+                }
+            });
+            timerResetBtn.addEventListener('click', function () {
+                pauseTimer();
+                secondsLeft = totalSeconds;
+                updateRing();
+                timerStateLbl.textContent = 'Paused';
+            });
+            updateRing();
+
+            /* ================= ambient sound engine (Web Audio) ================= */
+            var audioCtx = null;
+            var activeSounds = {};
+
+            function getCtx() {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                return audioCtx;
+            }
+            function makeNoiseBuffer(ctx, seconds) {
+                var bufferSize = ctx.sampleRate * seconds;
+                var buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                var data = buffer.getChannelData(0);
+                for (var i = 0; i < bufferSize; i++) { data[i] = Math.random() * 2 - 1; }
+                return buffer;
+            }
+            function createSound(type) {
+                var ctx = getCtx();
+                var gain = ctx.createGain();
+                gain.gain.value = 0;
+                gain.connect(ctx.destination);
+
+                var src = ctx.createBufferSource();
+                src.buffer = makeNoiseBuffer(ctx, type === 'ocean' ? 6 : 4);
+                src.loop = true;
+                var nodes = [src];
+
+                if (type === 'noise') {
+                    var filter = ctx.createBiquadFilter();
+                    filter.type = 'lowpass'; filter.frequency.value = 3200;
+                    src.connect(filter).connect(gain);
+                } else if (type === 'rain') {
+                    var f1 = ctx.createBiquadFilter(); f1.type = 'highpass'; f1.frequency.value = 1800;
+                    var f2 = ctx.createBiquadFilter(); f2.type = 'lowpass'; f2.frequency.value = 7000;
+                    src.connect(f1).connect(f2).connect(gain);
+                } else if (type === 'ocean') {
+                    var filter2 = ctx.createBiquadFilter();
+                    filter2.type = 'lowpass'; filter2.frequency.value = 900;
+                    var lfo = ctx.createOscillator(); lfo.frequency.value = 0.09;
+                    var lfoGain = ctx.createGain(); lfoGain.gain.value = 400;
+                    lfo.connect(lfoGain).connect(filter2.frequency);
+                    lfo.start(); nodes.push(lfo);
+                    src.connect(filter2).connect(gain);
+                } else if (type === 'forest') {
+                    var filter3 = ctx.createBiquadFilter();
+                    filter3.type = 'bandpass'; filter3.frequency.value = 1100; filter3.Q.value = 0.6;
+                    var lfo2 = ctx.createOscillator(); lfo2.frequency.value = 0.13;
+                    var lfoGain2 = ctx.createGain(); lfoGain2.gain.value = 350;
+                    lfo2.connect(lfoGain2).connect(filter3.frequency);
+                    lfo2.start(); nodes.push(lfo2);
+                    src.connect(filter3).connect(gain);
+                }
+                src.start();
+                return { nodes: nodes, gain: gain };
+            }
+
+            document.getElementById('soundList').addEventListener('click', function (e) {
+                var toggle = e.target.closest('.sound-toggle');
+                if (!toggle) return;
+                var row = toggle.closest('.sound-row');
+                var type = row.dataset.sound;
+                var slider = row.querySelector('.vol-slider');
+                var isPlaying = toggle.classList.contains('playing');
+
+                if (isPlaying) {
+                    var s = activeSounds[type];
+                    if (s) {
+                        var ctx = getCtx();
+                        s.gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.4);
+                        (function (sound) {
+                            setTimeout(function () {
+                                sound.nodes.forEach(function (n) { try { n.stop(); } catch (e) { } });
+                            }, 450);
+                        })(s);
+                        delete activeSounds[type];
+                    }
+                    toggle.classList.remove('playing');
+                } else {
+                    var sound = createSound(type);
+                    var ctx2 = getCtx();
+                    var targetVol = (slider.value / 100) * 0.35;
+                    sound.gain.gain.linearRampToValueAtTime(targetVol, ctx2.currentTime + 0.6);
+                    activeSounds[type] = sound;
+                    toggle.classList.add('playing');
+                }
+            });
+
+            document.getElementById('soundList').addEventListener('input', function (e) {
+                if (!e.target.classList.contains('vol-slider')) return;
+                var row = e.target.closest('.sound-row');
+                var type = row.dataset.sound;
+                var s = activeSounds[type];
+                if (s) {
+                    var ctx = getCtx();
+                    var targetVol = (e.target.value / 100) * 0.35;
+                    s.gain.gain.linearRampToValueAtTime(targetVol, ctx.currentTime + 0.1);
+                }
+            });
+
+        })();
+    </script>
+</body>
+
+</html>
